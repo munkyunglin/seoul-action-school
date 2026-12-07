@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>31기 교육생 모집 | 서울액션스쿨</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #090909; color: #fafafa; font: 1rem/1.6 system-ui, sans-serif; word-break: keep-all; }
+    main { max-width: 760px; margin: auto; padding: 24px 16px 64px; }
+    h1 { line-height: 1.25; }
+    a { color: #ffd058; text-underline-offset: .22em; }
+    .posters { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .posters img { display: block; flex: 0 0 100%; width: 100%; min-width: 0; height: auto; max-height: 76svh; object-fit: contain; scroll-snap-align: start; }
+    .controls { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 8px; }
+    .controls button { width: 44px; height: 44px; border: 1px solid #555; color: white; background: #191919; font-size: 20px; cursor: pointer; }
+    .controls button:disabled { opacity: .35; cursor: default; }
+    nav { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 24px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="index.html#recruit">← 서울액션스쿨</a>
+    <h1>31기 교육생 모집</h1>
+    <p>접수 기간 · 2026년 12월 8일 ~ 2027년 2월 4일</p>
+    <p>만 18세 이상 27세 미만으로 신체가 건강하고 해외여행 결격 사유가 없는 액션 배우·스턴트 배우 지망생을 모집합니다.</p>
+    <p>교육은 2027년 3월부터 9월까지 평일 12시 30분부터 17시 30분까지 진행됩니다. 교육비는 전액 무료이며 승마, 프리다이빙 등 위탁교육 과목은 제외됩니다.</p>
+    <div class="posters" id="posters" role="region" aria-label="31기 모집 포스터" tabindex="0">
+    <img src="images/recruit-31/1796653062561.png" width="1080" height="1350" alt="서울액션스쿨 31기 교육생 모집 대표 포스터">
+    <img src="images/recruit-31/1.png" width="1080" height="1350" loading="lazy" alt="31기 교육생 모집 표지">
+    <img src="images/recruit-31/2.png" width="1080" height="1350" loading="lazy" alt="액션 배우와 스턴트 배우 지망생 모집">
+    <img src="images/recruit-31/3.png" width="1080" height="1350" loading="lazy" alt="모집 기간 및 지원 자격">
+    <img src="images/recruit-31/4.png" width="1080" height="1350" loading="lazy" alt="지원 방법과 접수처">
+    <img src="images/recruit-31/5.png" width="1080" height="1350" loading="lazy" alt="교육 기간, 시간 및 비용">
+    <img src="images/recruit-31/6.png" width="1080" height="1350" loading="lazy" alt="서울액션스쿨 문의처">
+    </div>
+    <div class="controls">
+      <button id="prev" aria-label="이전 포스터" title="이전 포스터" disabled>←</button>
+      <span id="position" aria-live="polite">1 / 7</span>
+      <button id="next" aria-label="다음 포스터" title="다음 포스터">→</button>
+      <button id="playback" aria-label="자동 넘김 일시정지" title="자동 넘김 일시정지">Ⅱ</button>
+    </div>
+    <h2>지원 및 문의</h2>
+    <p>서울액션스쿨 네이버 블로그 공지사항에서 지원서를 받아 작성한 뒤 이메일, 우편 또는 방문으로 접수해 주세요.</p>
+    <p>경기도 파주시 탄현면 헤이리마을길 18-61<br>seoulactionschool@naver.com</p>
+    <nav aria-label="지원 및 문의">
+      <a href="https://blog.naver.com/seoulactionschool">지원서 안내 보기</a>
+      <a href="mailto:seoulactionschool@naver.com">이메일 접수</a>
+      <a href="tel:0319466746">전화 문의 031-946-6746</a>
+      <a href="https://www.instagram.com/seoulactionschool/">인스타그램</a>
+    </nav>
+  </main>
+  <script>
+    const strip = document.querySelector('#posters');
+    const previous = document.querySelector('#prev');
+    const next = document.querySelector('#next');
+    const position = document.querySelector('#position');
+    const last = strip.children.length - 1;
+    const current = () => Math.max(0, Math.min(last, Math.round(strip.scrollLeft / strip.clientWidth)));
+    const playback = document.querySelector('#playback');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let playing = !reducedMotion.matches;
+    let timer;
+    function schedule() {
+      clearTimeout(timer);
+      if (!playing || document.hidden) return;
+      timer = setTimeout(() => {
+        const index = (current() + 1) % (last + 1);
+        strip.scrollTo({
+          left: index * strip.clientWidth,
+          behavior: index && !reducedMotion.matches ? 'smooth' : 'auto'
+        });
+        schedule();
+      }, 3000);
+    }
+    function setPlaying(value) {
+      playing = value;
+      playback.title = playing ? '자동 넘김 일시정지' : '자동 넘김 시작';
+      playback.setAttribute('aria-label', playback.title);
+      playback.textContent = playing ? 'Ⅱ' : '▶';
+      position.setAttribute('aria-live', playing ? 'off' : 'polite');
+      schedule();
+    }
+    playback.onclick = () => setPlaying(!playing);
+    document.addEventListener('visibilitychange', schedule);
+    reducedMotion.addEventListener('change', () => setPlaying(!reducedMotion.matches));
+    function update() {
+      const index = current();
+      position.textContent = (index + 1) + ' / ' + (last + 1);
+      previous.disabled = index === 0;
+      next.disabled = index === last;
+      schedule();
+    }
+    previous.onclick = () => strip.scrollTo((current() - 1) * strip.clientWidth, 0);
+    next.onclick = () => strip.scrollTo((current() + 1) * strip.clientWidth, 0);
+    strip.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    setPlaying(playing);
+    update();
+  </script>
+</body>
+</html>
